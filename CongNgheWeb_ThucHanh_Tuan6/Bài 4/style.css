@@ -1,0 +1,232 @@
+/* ==================================== */
+/* 1. THIẾT LẬP CHUNG */
+/* ==================================== */
+:root {
+    --primary-color: #dc3545;   /* Màu đỏ thể thao */
+    --secondary-color: #ffc107; /* Màu vàng điểm nhấn */
+    --dark-bg: #212529;         /* Nền tối */
+    --light-text: #f8f9fa;      /* Chữ sáng */
+    --border-color: #dee2e6;
+    --spacing-unit: 20px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: var(--light-text);
+    color: #333;
+}
+
+main {
+    max-width: 1200px;
+    margin: var(--spacing-unit) auto;
+    padding: 0 var(--spacing-unit);
+}
+
+h1, h2, h3 {
+    color: var(--dark-bg);
+    margin-top: 0;
+}
+
+/* Class để ẩn phần tử bằng JS */
+.hidden {
+    display: none !important; 
+}
+
+/* ==================================== */
+/* 2. HEADER & NAVIGATION */
+/* ==================================== */
+header {
+    background-color: var(--dark-bg);
+    color: var(--light-text);
+    padding: 10px 0;
+    text-align: center;
+}
+
+header h1 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: var(--light-text);
+    text-decoration: none;
+    padding: 5px 10px;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--secondary-color);
+}
+
+/* ==================================== */
+/* 3. LAYOUT DỰ ĐOÁN & SẢN PHẨM */
+/* ==================================== */
+section {
+    background: white;
+    padding: var(--spacing-unit);
+    margin-bottom: var(--spacing-unit);
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Flexbox cho khu vực tìm kiếm */
+#search-area div {
+    display: flex;
+    gap: 10px;
+}
+
+#search-input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Flexbox cho danh sách dự đoán (chia cột) */
+#product-list { 
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 20px; 
+}
+
+article.product {
+    /* Chia 3 cột trên desktop */
+    flex: 1 1 calc(33.333% - 15px); 
+    border: 2px solid var(--primary-color);
+    padding: 15px;
+    border-radius: 6px;
+    background-color: #fcfcfc;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    min-width: 300px; 
+}
+
+article h3 {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+}
+
+article img {
+    max-width: 100%; 
+    height: auto;
+    display: block;
+    margin: 10px 0;
+    border-radius: 4px;
+}
+
+/* ==================================== */
+/* 4. FORM VÀ FOOTER */
+/* ==================================== */
+#dang-ky-lien-he form, #add-prediction-form {
+    max-width: 500px;
+    margin: 30px auto; 
+    padding: 20px;
+    border: 1px solid var(--primary-color);
+    border-radius: 8px;
+    background-color: #f7f9fc;
+}
+
+form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--dark-bg);
+}
+
+form input[type="text"], 
+form input[type="email"], 
+form input[type="number"], 
+form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+form button, #search-area button {
+    background: var(--primary-color);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+form button:hover, #search-area button:hover {
+    background-color: #c82333; /* Darker red */
+}
+
+footer {
+    background-color: var(--dark-bg);
+    color: var(--light-text);
+    text-align: center;
+    padding: 20px 0;
+    margin-top: var(--spacing-unit);
+    font-size: 0.9em;
+}
+
+/* ==================================== */
+/* 5. MEDIA QUERIES (RESPONSIVE DESIGN) */
+/* ==================================== */
+
+/* Tablet Layout (Màn hình dưới 768px) */
+@media (max-width: 768px) {
+    article.product {
+        flex: 1 1 calc(50% - 10px); 
+        min-width: 300px;
+    }
+}
+
+/* Mobile Layout (Màn hình dưới 600px) */
+@media (max-width: 600px) {
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+    nav ul li {
+        margin: 5px 0; 
+    }
+
+    #search-area div {
+        flex-direction: column;
+    }
+    
+    #product-list {
+        flex-direction: column;
+        gap: 15px;
+    }
+    article.product {
+        flex: 1 1 100%; 
+    }
+
+    main {
+        padding: 0 10px;
+    }
+    header h1 {
+        font-size: 1.5em;
+    }
+}

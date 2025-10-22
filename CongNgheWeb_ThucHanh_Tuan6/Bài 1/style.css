@@ -1,0 +1,230 @@
+/* ==================================== */
+/* 1. THIẾT LẬP CHUNG */
+/* ==================================== */
+:root {
+    /* Định nghĩa biến màu để dễ quản lý */
+    --primary-color: #007bff; /* Màu xanh dương chủ đạo */
+    --secondary-color: #28a745; /* Màu xanh lá làm điểm nhấn */
+    --dark-bg: #343a40; /* Nền tối cho header/footer */
+    --light-text: #f8f9fa; /* Chữ sáng */
+    --border-color: #dee2e6;
+    --spacing-unit: 20px;
+}
+
+* {
+    box-sizing: border-box; /* Đảm bảo padding và border không làm tăng kích thước phần tử */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: var(--light-text);
+    color: #333;
+}
+
+main {
+    max-width: 1200px;
+    margin: var(--spacing-unit) auto;
+    padding: 0 var(--spacing-unit);
+}
+
+h1, h2, h3 {
+    color: var(--dark-bg);
+    margin-top: 0;
+}
+
+/* ==================================== */
+/* 2. HEADER & NAVIGATION */
+/* ==================================== */
+header {
+    background-color: var(--dark-bg);
+    color: var(--light-text);
+    padding: 10px 0;
+    text-align: center;
+}
+
+header h1 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex; /* Tạo menu ngang */
+    justify-content: center;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: var(--light-text);
+    text-decoration: none;
+    padding: 5px 10px;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+/* ==================================== */
+/* 3. LAYOUT NỘI DUNG CHÍNH & SẢN PHẨM */
+/* ==================================== */
+section {
+    background: white;
+    padding: var(--spacing-unit);
+    margin-bottom: var(--spacing-unit);
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+#du-doan-hom-nay h2 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-unit);
+}
+
+/* Sử dụng Flexbox cho danh sách sản phẩm/dự đoán */
+#du-doan-hom-nay > div { 
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 20px; /* Khoảng cách giữa các mục */
+}
+
+article {
+    /* Chia 3 cột trên desktop: chiếm ~30% chiều ngang, co giãn linh hoạt */
+    flex: 1 1 calc(33.333% - 20px); 
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    border-radius: 6px;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    min-width: 300px; /* Đảm bảo không quá nhỏ */
+}
+
+article h3 {
+    color: var(--secondary-color);
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+}
+
+article img {
+    max-width: 100%; /* Đảm bảo ảnh không tràn ra khỏi article */
+    height: auto;
+    display: block;
+    margin: 10px 0;
+    border-radius: 4px;
+}
+
+/* ==================================== */
+/* 4. FORM VÀ FOOTER */
+/* ==================================== */
+#dang-ky form {
+    max-width: 500px;
+    margin: 30px auto; /* Canh giữa form */
+    padding: 20px;
+    border: 1px solid var(--primary-color);
+    border-radius: 8px;
+    background-color: #f7f9fc;
+}
+
+form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--dark-bg);
+}
+
+form input[type="text"], 
+form input[type="email"], 
+form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    transition: border-color 0.3s;
+}
+
+form input:focus, form textarea:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+form button {
+    background: var(--primary-color);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+form button:hover {
+    background-color: #0056b3; /* Sáng hơn khi hover */
+}
+
+footer {
+    background-color: var(--dark-bg);
+    color: var(--light-text);
+    text-align: center;
+    padding: 20px 0;
+    margin-top: var(--spacing-unit);
+    font-size: 0.9em;
+}
+
+/* ==================================== */
+/* 5. MEDIA QUERIES (RESPONSIVE DESIGN) */
+/* ==================================== */
+
+/* Điều chỉnh khi chiều rộng màn hình <= 768px (Tablet) */
+@media (max-width: 768px) {
+    /* Danh sách dự đoán chuyển thành 2 cột */
+    #du-doan-hom-nay > div {
+        justify-content: space-around;
+    }
+    article {
+        /* Chia 2 cột */
+        flex: 1 1 calc(50% - 15px); 
+        min-width: 320px;
+    }
+}
+
+/* Điều chỉnh khi chiều rộng màn hình <= 600px (Mobile) */
+@media (max-width: 600px) {
+    /* Menu chuyển sang bố cục dọc */
+    nav ul {
+        flex-direction: column;
+        align-items: center; /* Căn giữa các mục menu */
+    }
+    nav ul li {
+        margin: 5px 0; 
+    }
+
+    /* Danh sách dự đoán chuyển sang 1 cột toàn bộ chiều rộng */
+    #du-doan-hom-nay > div {
+        flex-direction: column;
+        gap: 15px;
+    }
+    article {
+        flex: 1 1 100%; /* Chiếm 100% chiều rộng */
+    }
+
+    /* Giảm padding và margin tổng thể */
+    main {
+        padding: 0 10px;
+    }
+    header h1 {
+        font-size: 1.5em;
+    }
+}

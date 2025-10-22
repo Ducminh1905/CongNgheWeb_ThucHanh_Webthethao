@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Dự đoán Thể thao - Thần May Mắn</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <header>
+        <h1>Thần May Mắn - Dự đoán Thể thao Chính xác</h1>
+        <nav>
+            <ul>
+                <li><a href="#">Trang chủ</a></li>
+                <li><a href="#du-doan-hom-nay">Dự đoán</a></li>
+                <li><a href="#dang-ky-lien-he">Liên hệ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="gioi-thieu">
+            <h2>Chào mừng đến với Thần May Mắn!</h2>
+            <p>Chúng tôi cung cấp các <strong>phân tích chuyên sâu</strong> và <strong>dự đoán tỷ số</strong> cho các trận đấu bóng đá, bóng rổ và nhiều môn thể thao khác. "Slogan: Nắm bắt cơ hội, chiến thắng trong tầm tay!"</p>
+        </section>
+        
+        <section id="search-area">
+            <h3>Tìm kiếm & Quản lý Dự đoán</h3>
+            <div>
+                <input type="text" id="search-input" placeholder="Nhập tên đội hoặc môn thể thao...">
+                <button id="search-btn">Tìm kiếm</button>
+                <button id="toggle-add-form-btn">Thêm Dự đoán</button>
+            </div>
+        </section>
+
+        <section id="add-prediction-section" class="hidden">
+            <h2>Form Thêm Dự đoán Mới</h2>
+            <form id="add-prediction-form" action="#" method="POST">
+                <p id="error-message" style="color: red; font-weight: bold; margin-bottom: 15px; display: none;"></p>
+                
+                <div>
+                    <label for="new-match-name">Tên Trận Đấu (Bao gồm các đội):</label>
+                    <input type="text" id="new-match-name" name="new-match-name" required>
+                </div>
+                <div>
+                    <label for="new-sport-type">Môn Thể Thao:</label>
+                    <input type="text" id="new-sport-type" name="new-sport-type" required>
+                </div>
+                
+                <div>
+                    <label for="new-predicted-winner">Đội/Người được dự đoán thắng (Ví dụ: Liverpool hoặc Tỷ số 3-1):</label>
+                    <input type="text" id="new-predicted-winner" name="new-predicted-winner" required>
+                </div>
+                
+                <div>
+                    <label for="new-win-rate">Tỷ lệ chính xác dự đoán (%):</label>
+                    <input type="number" id="new-win-rate" name="new-win-rate" min="1" max="100" step="1" required>
+                </div>
+                <div>
+                    <label for="new-prediction-detail">Chi tiết Phân tích:</label>
+                    <textarea id="new-prediction-detail" name="new-prediction-detail" rows="3" required></textarea>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <button type="submit">Thêm Dự đoán</button>
+                    <button type="button" id="cancel-add-form-btn">Hủy</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="du-doan-hom-nay">
+            <h2>Các Dự đoán Nổi bật Hôm nay</h2>
+            <div id="product-list">
+                
+                <article class="product" data-sport="Bóng đá">
+                    <h3>Bóng đá: Ngoại Hạng Anh</h3>
+                    <p class="product-name"><strong>Trận đấu:</strong> Liverpool vs Manchester United</p>
+                    <p><strong>Dự đoán Người thắng:</strong> Liverpool thắng 3-1</p> 
+                    <p><strong>Phân tích ngắn:</strong> Liverpool đang có phong độ cao trên sân nhà. MU gặp vấn đề về hàng thủ.</p>
+                    <p><strong>Tỷ lệ chính xác:</strong> <span style="font-weight: bold; color: green;">75%</span></p>
+                    <img src="https://via.placeholder.com/300x150?text=Liverpool+vs+MU" alt="Trận đấu Liverpool vs MU">
+                </article>
+
+                <article class="product" data-sport="Bóng rổ">
+                    <h3>Bóng rổ: NBA Playoffs</h3>
+                    <p class="product-name"><strong>Trận đấu:</strong> Boston Celtics vs Miami Heat</p>
+                    <p><strong>Dự đoán Người thắng:</strong> Boston Celtics</p> 
+                    <p><strong>Phân tích ngắn:</strong> Celtics mạnh về tấn công, Heat nổi bật với chiến thuật phòng ngự chặt chẽ.</p>
+                    <p><strong>Tỷ lệ chính xác:</strong> <span style="font-weight: bold; color: orange;">60%</span></p>
+                    <img src="https://via.placeholder.com/300x150?text=Celtics+vs+Heat" alt="Trận đấu Boston Celtics vs Miami Heat">
+                </article>
+
+                <article class="product" data-sport="Tennis">
+                    <h3>Tennis: Giải Vô địch Mở rộng</h3>
+                    <p class="product-name"><strong>Trận đấu:</strong> Novak Djokovic vs Carlos Alcaraz</p>
+                    <p><strong>Dự đoán Người thắng:</strong> Novak Djokovic</p> 
+                    <p><strong>Phân tích ngắn:</strong> Cuộc đối đầu kinh điển giữa kinh nghiệm và tuổi trẻ.</p>
+                    <p><strong>Tỷ lệ chính xác:</strong> <span style="font-weight: bold; color: green;">65%</span></p>
+                    <img src="https://via.placeholder.com/300x150?text=Djokovic+vs+Alcaraz" alt="Trận đấu Tennis Djokovic vs Alcaraz">
+                </article>
+
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="dang-ky-lien-he">
+            <h2>Đăng ký nhận Dự đoán Miễn phí</h2>
+            <p>Nhập email để nhận ngay các dự đoán "hot" nhất mỗi ngày vào hòm thư của bạn!</p>
+            <form action="#" method="POST">
+                <div>
+                    <label for="ho-ten">Họ và Tên:</label>
+                    <input type="text" id="ho-ten" name="ho-ten" required>
+                </div>
+                <div>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div>
+                    <label for="mon-the-thao-quan-tam">Môn thể thao quan tâm (Không bắt buộc):</label>
+                    <textarea id="mon-the-thao-quan-tam" name="mon-the-thao-quan-tam" rows="3" placeholder="Ví dụ: Bóng đá, Bóng rổ"></textarea>
+                </div>
+                <div>
+                    <button type="submit">Đăng ký ngay</button>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Thần May Mắn. | Cung cấp bởi Dữ liệu & Phân tích Thể thao.</p>
+        <p>Liên hệ: info@thanmayman.com</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
